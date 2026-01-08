@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/spanish-verb-master.html"
+    }
+  ]
+}
