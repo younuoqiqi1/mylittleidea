@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>西语动词速通 | Spanish Verb Master</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #FF8C00;
+      --primary-dark: #E67E00;
+      --success: #4CAF50;
+      --error: #F44336;
+      --bg: #FAFAFA;
+      --card: #FFFFFF;
+      --text: #2C3E50;
+      --text-light: #7F8C8D;
+      --border: #E0E0E0;
+      --shadow: rgba(255, 140, 0, 0.15);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 70px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 顶部搜索栏 */
+    .search-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--card);
+      padding: 12px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      transition: border 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+    }
+
+    /* 内容区域 */
+    .content {
+      padding: 16px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* 动词卡片 */
+    .verb-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .verb-card:active {
+      transform: scale(0.98);
+      box-shadow: 0 1px 5px var(--shadow);
+    }
+
+    .verb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .verb-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .verb-meaning {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .verb-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .icon-btn.bookmarked {
+      background: #FFF3E0;
+      color: var(--primary);
+    }
+
+    /* 展开内容 */
+    .verb-expanded {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .verb-expanded.active {
+      display: block;
+    }
+
+    .conjugation-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .conjugation-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .conjugation-table th {
+      background: var(--bg);
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .conjugation-table td {
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .pronoun {
+      font-weight: 600;
+      color: var(--text-light);
+      font-size: 12px;
+    }
+
+    .example-box {
+      background: linear-gradient(135deg, rgba(255, 140, 0, 0.08) 0%, rgba(76, 175, 80, 0.08) 100%);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .example-es {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .example-cn {
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-text {
+      font-size: 16px;
+      color: var(--text-light);
+    }
+
+    /* 挑战页面 */
+    .challenge-start {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .challenge-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+    }
+
+    .challenge-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .challenge-desc {
+      font-size: 15px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+      background: var(--primary-dark);
+    }
+
+    .quiz-container {
+      display: none;
+    }
+
+    .quiz-container.active {
+      display: block;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .option-btn.correct {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--error);
+      color: white;
+      border-color: var(--error);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .result-card.active {
+      display: block;
+    }
+
+    .result-stars {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .result-score {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .result-message {
+      font-size: 16px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    /* 底部导航栏 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 200;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+      transition: color 0.2s;
+      color: var(--text-light);
+      border: none;
+      background: none;
+      font-size: 11px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    /* 响应式 */
+    @media (min-width: 768px) {
+      .conjugation-table {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tab 1: 词库 -->
+  <div id="tab-verbos" class="tab-content active">
+    <div class="search-bar">
+      <input 
+        type="text" 
+        class="search-input" 
+        id="searchInput" 
+        placeholder="搜索动词 (西语或中文)..."
+      >
+    </div>
+    <div class="content" id="verbsList"></div>
+  </div>
+
+  <!-- Tab 2: 生词本 -->
+  <div id="tab-marcados" class="tab-content">
+    <div class="content" id="bookmarkedList"></div>
+  </div>
+
+  <!-- Tab 3: 挑战 -->
+  <div id="tab-reto" class="tab-content">
+    <div class="content">
+      <div class="challenge-start" id="challengeStart">
+        <div class="challenge-icon">🎯</div>
+        <h2 class="challenge-title">准备好接受挑战了吗？</h2>
+        <p class="challenge-desc">10道混合题目，测试你的掌握程度</p>
+        <button class="btn-primary" onclick="app.startChallenge()">开始挑战</button>
+      </div>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-progress">
+          <span>题目 <span id="currentQ">1</span> / 10</span>
+          <span>得分: <span id="currentScore">0</span></span>
+        </div>
+        <div class="question-card" id="questionCard"></div>
+      </div>
+
+      <div class="result-card" id="resultCard">
+        <div class="result-stars" id="resultStars"></div>
+        <div class="result-score">你的得分: <span id="finalScore">0</span>/10</div>
+        <div class="result-message" id="resultMessage"></div>
+        <button class="btn-primary" onclick="app.restartChallenge()">再来一次</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="verbos">
+      <div class="nav-icon">📚</div>
+      <div>词库</div>
+    </button>
+    <button class="nav-item" data-tab="marcados">
+      <div class="nav-icon">⭐</div>
+      <div>生词本</div>
+    </button>
+    <button class="nav-item" data-tab="reto">
+      <div class="nav-icon">🎯</div>
+      <div>挑战</div>
+    </button>
+  </nav>
+
+  <script>
+    // ============================================================
+    // 核心数据: Top 50 西班牙语动词 (拉美标准)
+    // ============================================================
+    const verbsData = [
+      // ========== 前 15 个必须高频词 ==========
+      {
+        id: 1,
+        infinitive: "Ser",
+        meaning: "是 (本质/身份)",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["soy", "eres", "es", "somos", "son"],
+          pasado: ["fui", "fuiste", "fue", "fuimos", "fueron"],
+          futuro: ["seré", "serás", "será", "seremos", "serán"]
+        },
+        example: {
+          es: "Soy estudiante de español.",
+          cn: "我是西班牙语学生。",
+          answer: "Soy"
+        }
+      },
+      {
+        id: 2,
+        infinitive: "Estar",
+        meaning: "是 (状态/位置)",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["estoy", "estás", "está", "estamos", "están"],
+          pasado: ["estuve", "estuviste", "estuvo", "estuvimos", "estuvieron"],
+          futuro: ["estaré", "estarás", "estará", "estaremos", "estarán"]
+        },
+        example: {
+          es: "Estoy en el parque ahora.",
+          cn: "我现在在公园。",
+          answer: "Estoy"
+        }
+      },
+      {
+        id: 3,
+        infinitive: "Tener",
+        meaning: "有/拥有",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["tengo", "tienes", "tiene", "tenemos", "tienen"],
+          pasado: ["tuve", "tuviste", "tuvo", "tuvimos", "tuvieron"],
+          futuro: ["tendré", "tendrás", "tendrá", "tendremos", "tendrán"]
+        },
+        example: {
+          es: "Tengo una pregunta importante.",
+          cn: "我有一个重要问题。",
+          answer: "Tengo"
+        }
+      },
+      {
+        id: 4,
+        infinitive: "Haber",
+        meaning: "有 (存在/助动词)",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["he", "has", "ha", "hemos", "han"],
+          pasado: ["hube", "hubiste", "hubo", "hubimos", "hubieron"],
+          futuro: ["habré", "habrás", "habrá", "habremos", "habrán"]
+        },
+        example: {
+          es: "Ha llegado el momento de decidir.",
+          cn: "已经到了做决定的时候。",
+          answer: "Ha"
+        }
+      },
+      {
+        id: 5,
+        infinitive: "Hacer",
+        meaning: "做/制作",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["hago", "haces", "hace", "hacemos", "hacen"],
+          pasado: ["hice", "hiciste", "hizo", "hicimos", "hicieron"],
+          futuro: ["haré", "harás", "hará", "haremos", "harán"]
+        },
+        example: {
+          es: "Hago ejercicio todos los días.",
+          cn: "我每天都锻炼。",
+          answer: "Hago"
+        }
+      },
+      {
+        id: 6,
+        infinitive: "Ir",
+        meaning: "去",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["voy", "vas", "va", "vamos", "van"],
+          pasado: ["fui", "fuiste", "fue", "fuimos", "fueron"],
+          futuro: ["iré", "irás", "irá", "iremos", "irán"]
+        },
+        example: {
+          es: "Voy al mercado cada sábado.",
+          cn: "我每周六去市场。",
+          answer: "Voy"
+        }
+      },
+      {
+        id: 7,
+        infinitive: "Venir",
+        meaning: "来",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["vengo", "vienes", "viene", "venimos", "vienen"],
+          pasado: ["vine", "viniste", "vino", "vinimos", "vinieron"],
+          futuro: ["vendré", "vendrás", "vendrá", "vendremos", "vendrán"]
+        },
+        example: {
+          es: "¿Vienes a la fiesta esta noche?",
+          cn: "你今晚来参加派对吗？",
+          answer: "Vienes"
+        }
+      },
+      {
+        id: 8,
+        infinitive: "Decir",
+        meaning: "说",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["digo", "dices", "dice", "decimos", "dicen"],
+          pasado: ["dije", "dijiste", "dijo", "dijimos", "dijeron"],
+          futuro: ["diré", "dirás", "dirá", "diremos", "dirán"]
+        },
+        example: {
+          es: "Siempre digo la verdad.",
+          cn: "我总是说实话。",
+          answer: "digo"
+        }
+      },
+      {
+        id: 9,
+        infinitive: "Poder",
+        meaning: "能够",
+        tags: ["ability"],
+        conjugation: {
+          presente: ["puedo", "puedes", "puede", "podemos", "pueden"],
+          pasado: ["pude", "pudiste", "pudo", "pudimos", "pudieron"],
+          futuro: ["podré", "podrás", "podrá", "podremos", "podrán"]
+        },
+        example: {
+          es: "¿Puedes ayudarme con esto?",
+          cn: "你能帮我做这个吗？",
+          answer: "Puedes"
+        }
+      },
+      {
+        id: 10,
+        infinitive: "Querer",
+        meaning: "想要/爱",
+        tags: ["emotion"],
+        conjugation: {
+          presente: ["quiero", "quieres", "quiere", "queremos", "quieren"],
+          pasado: ["quise", "quisiste", "quiso", "quisimos", "quisieron"],
+          futuro: ["querré", "querrás", "querrá", "querremos", "querrán"]
+        },
+        example: {
+          es: "Quiero aprender español rápido.",
+          cn: "我想快速学习西班牙语。",
+          answer: "Quiero"
+        }
+      },
+      {
+        id: 11,
+        infinitive: "Saber",
+        meaning: "知道",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["sé", "sabes", "sabe", "sabemos", "saben"],
+          pasado: ["supe", "supiste", "supo", "supimos", "supieron"],
+          futuro: ["sabré", "sabrás", "sabrá", "sabremos", "sabrán"]
+        },
+        example: {
+          es: "No sé la respuesta correcta.",
+          cn: "我不知道正确答案。",
+          answer: "sé"
+        }
+      },
+      {
+        id: 12,
+        infinitive: "Ver",
+        meaning: "看",
+        tags: ["perception"],
+        conjugation: {
+          presente: ["veo", "ves", "ve", "vemos", "ven"],
+          pasado: ["vi", "viste", "vio", "vimos", "vieron"],
+          futuro: ["veré", "verás", "verá", "veremos", "verán"]
+        },
+        example: {
+          es: "Vi una película increíble anoche.",
+          cn: "昨晚我看了一部很棒的电影。",
+          answer: "Vi"
+        }
+      },
+      {
+        id: 13,
+        infinitive: "Dar",
+        meaning: "给",
+        tags: ["action"],
+        conjugation: {
+          presente: ["doy", "das", "da", "damos", "dan"],
+          pasado: ["di", "diste", "dio", "dimos", "dieron"],
+          futuro: ["daré", "darás", "dará", "daremos", "darán"]
+        },
+        example: {
+          es: "Te doy mi número de teléfono.",
+          cn: "我给你我的电话号码。",
+          answer: "doy"
+        }
+      },
+      {
+        id: 14,
+        infinitive: "Comer",
+        meaning: "吃",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["como", "comes", "come", "comemos", "comen"],
+          pasado: ["comí", "comiste", "comió", "comimos", "comieron"],
+          futuro: ["comeré", "comerás", "comerá", "comeremos", "comerán"]
+        },
+        example: {
+          es: "Ayer comí tacos deliciosos.",
+          cn: "昨天我吃了美味的玉米饼。",
+          answer: "comí"
+        }
+      },
+      {
+        id: 15,
+        infinitive: "Vivir",
+        meaning: "居住/生活",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["vivo", "vives", "vive", "vivimos", "viven"],
+          pasado: ["viví", "viviste", "vivió", "vivimos", "vivieron"],
+          futuro: ["viviré", "vivirás", "vivirá", "viviremos", "vivirán"]
+        },
+        example: {
+          es: "Vivo en la Ciudad de México.",
+          cn: "我住在墨西哥城。",
+          answer: "Vivo"
+        }
+      },
+      // ========== 其余 35 个核心动词 ==========
+      {
+        id: 16,
+        infinitive: "Hablar",
+        meaning: "说话",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["hablo", "hablas", "habla", "hablamos", "hablan"],
+          pasado: ["hablé", "hablaste", "habló", "hablamos", "hablaron"],
+          futuro: ["hablaré", "hablarás", "hablará", "hablaremos", "hablarán"]
+        },
+        example: {
+          es: "Mañana hablaré con el jefe.",
+          cn: "明天我会和老板谈谈。",
+          answer: "hablaré"
+        }
+      },
+      {
+        id: 17,
+        infinitive: "Trabajar",
+        meaning: "工作",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["trabajo", "trabajas", "trabaja", "trabajamos", "trabajan"],
+          pasado: ["trabajé", "trabajaste", "trabajó", "trabajamos", "trabajaron"],
+          futuro: ["trabajaré", "trabajarás", "trabajará", "trabajaremos", "trabajarán"]
+        },
+        example: {
+          es: "Trabajo en una empresa internacional.",
+          cn: "我在一家国际公司工作。",
+          answer: "Trabajo"
+        }
+      },
+      {
+        id: 18,
+        infinitive: "Poner",
+        meaning: "放置",
+        tags: ["action"],
+        conjugation: {
+          presente: ["pongo", "pones", "pone", "ponemos", "ponen"],
+          pasado: ["puse", "pusiste", "puso", "pusimos", "pusieron"],
+          futuro: ["pondré", "pondrás", "pondrá", "pondremos", "pondrán"]
+        },
+        example: {
+          es: "Pongo la ropa en el armario.",
+          cn: "我把衣服放进衣柜。",
+          answer: "Pongo"
+        }
+      },
+      {
+        id: 19,
+        infinitive: "Salir",
+        meaning: "出去/离开",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["salgo", "sales", "sale", "salimos", "salen"],
+          pasado: ["salí", "saliste", "salió", "salimos", "salieron"],
+          futuro: ["saldré", "saldrás", "saldrá", "saldremos", "saldrán"]
+        },
+        example: {
+          es: "Salgo de casa a las 7 de la mañana.",
+          cn: "我早上7点出门。",
+          answer: "Salgo"
+        }
+      },
+      {
+        id: 20,
+        infinitive: "Llegar",
+        meaning: "到达",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["llego", "llegas", "llega", "llegamos", "llegan"],
+          pasado: ["llegué", "llegaste", "llegó", "llegamos", "llegaron"],
+          futuro: ["llegaré", "llegarás", "llegará", "llegaremos", "llegarán"]
+        },
+        example: {
+          es: "Llegué tarde a la reunión.",
+          cn: "我开会迟到了。",
+          answer: "Llegué"
+        }
+      },
+      {
+        id: 21,
+        infinitive: "Pasar",
+        meaning: "经过/度过",
+        tags: ["action"],
+        conjugation: {
+          presente: ["paso", "pasas", "pasa", "pasamos", "pasan"],
+          pasado: ["pasé", "pasaste", "pasó", "pasamos", "pasaron"],
+          futuro: ["pasaré", "pasarás", "pasará", "pasaremos", "pasarán"]
+        },
+        example: {
+          es: "Pasé un fin de semana increíble.",
+          cn: "我度过了一个美好的周末。",
+          answer: "Pasé"
+        }
+      },
+      {
+        id: 22,
+        infinitive: "Llamar",
+        meaning: "打电话/叫",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["llamo", "llamas", "llama", "llamamos", "llaman"],
+          pasado: ["llamé", "llamaste", "llamó", "llamamos", "llamaron"],
+          futuro: ["llamaré", "llamarás", "llamará", "llamaremos", "llamarán"]
+        },
+        example: {
+          es: "Te llamaré mañana por la tarde.",
+          cn: "我明天下午给你打电话。",
+          answer: "llamaré"
+        }
+      },
+      {
+        id: 23,
+        infinitive: "Llevar",
+        meaning: "带/携带",
+        tags: ["action"],
+        conjugation: {
+          presente: ["llevo", "llevas", "lleva", "llevamos", "llevan"],
+          pasado: ["llevé", "llevaste", "llevó", "llevamos", "llevaron"],
+          futuro: ["llevaré", "llevarás", "llevará", "llevaremos", "llevarán"]
+        },
+        example: {
+          es: "Llevo mi computadora a todas partes.",
+          cn: "我到处都带着我的电脑。",
+          answer: "Llevo"
+        }
+      },
+      {
+        id: 24,
+        infinitive: "Encontrar",
+        meaning: "找到/遇见",
+        tags: ["action"],
+        conjugation: {
+          presente: ["encuentro", "encuentras", "encuentra", "encontramos", "encuentran"],
+          pasado: ["encontré", "encontraste", "encontró", "encontramos", "encontraron"],
+          futuro: ["encontraré", "encontrarás", "encontrará", "encontraremos", "encontrarán"]
+        },
+        example: {
+          es: "Encontré un buen restaurante cerca.",
+          cn: "我在附近找到了一家好餐厅。",
+          answer: "Encontré"
+        }
+      },
+      {
+        id: 25,
+        infinitive: "Sentir",
+        meaning: "感觉/感到",
+        tags: ["emotion"],
+        conjugation: {
+          presente: ["siento", "sientes", "siente", "sentimos", "sienten"],
+          pasado: ["sentí", "sentiste", "sintió", "sentimos", "sintieron"],
+          futuro: ["sentiré", "sentirás", "sentirá", "sentiremos", "sentirán"]
+        },
+        example: {
+          es: "Me siento muy feliz hoy.",
+          cn: "我今天感觉很开心。",
+          answer: "siento"
+        }
+      },
+      {
+        id: 26,
+        infinitive: "Empezar",
+        meaning: "开始",
+        tags: ["action"],
+        conjugation: {
+          presente: ["empiezo", "empiezas", "empieza", "empezamos", "empiezan"],
+          pasado: ["empecé", "empezaste", "empezó", "empezamos", "empezaron"],
+          futuro: ["empezaré", "empezarás", "empezará", "empezaremos", "empezarán"]
+        },
+        example: {
+          es: "La clase empieza a las 9.",
+          cn: "课程9点开始。",
+          answer: "empieza"
+        }
+      },
+      {
+        id: 27,
+        infinitive: "Creer",
+        meaning: "相信/认为",
+        tags: ["thought"],
+        conjugation: {
+          presente: ["creo", "crees", "cree", "creemos", "creen"],
+          pasado: ["creí", "creíste", "creyó", "creímos", "creyeron"],
+          futuro: ["creeré", "creerás", "creerá", "creeremos", "creerán"]
+        },
+        example: {
+          es: "Creo que tienes razón.",
+          cn: "我认为你是对的。",
+          answer: "Creo"
+        }
+      },
+      {
+        id: 28,
+        infinitive: "Conocer",
+        meaning: "认识/了解",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["conozco", "conoces", "conoce", "conocemos", "conocen"],
+          pasado: ["conocí", "conociste", "conoció", "conocimos", "conocieron"],
+          futuro: ["conoceré", "conocerás", "conocerá", "conoceremos", "conocerán"]
+        },
+        example: {
+          es: "Conozco muy bien esta ciudad.",
+          cn: "我非常了解这座城市。",
+          answer: "Conozco"
+        }
+      },
+      {
+        id: 29,
+        infinitive: "Dejar",
+        meaning: "留下/让",
+        tags: ["action"],
+        conjugation: {
+          presente: ["dejo", "dejas", "deja", "dejamos", "dejan"],
+          pasado: ["dejé", "dejaste", "dejó", "dejamos", "dejaron"],
+          futuro: ["dejaré", "dejarás", "dejará", "dejaremos", "dejarán"]
+        },
+        example: {
+          es: "Dejé las llaves en la mesa.",
+          cn: "我把钥匙留在桌子上了。",
+          answer: "Dejé"
+        }
+      },
+      {
+        id: 30,
+        infinitive: "Mirar",
+        meaning: "看/观看",
+        tags: ["perception"],
+        conjugation: {
+          presente: ["miro", "miras", "mira", "miramos", "miran"],
+          pasado: ["miré", "miraste", "miró", "miramos", "miraron"],
+          futuro: ["miraré", "mirarás", "mirará", "miraremos", "mirarán"]
+        },
+        example: {
+          es: "Miro la televisión por la noche.",
+          cn: "我晚上看电视。",
+          answer: "Miro"
+        }
+      },
+      {
+        id: 31,
+        infinitive: "Necesitar",
+        meaning: "需要",
+        tags: ["essential"],
+        conjugation: {
+          presente: ["necesito", "necesitas", "necesita", "necesitamos", "necesitan"],
+          pasado: ["necesité", "necesitaste", "necesitó", "necesitamos", "necesitaron"],
+          futuro: ["necesitaré", "necesitarás", "necesitará", "necesitaremos", "necesitarán"]
+        },
+        example: {
+          es: "Necesito ayuda con mi tarea.",
+          cn: "我需要帮忙做作业。",
+          answer: "Necesito"
+        }
+      },
+      {
+        id: 32,
+        infinitive: "Gustar",
+        meaning: "喜欢",
+        tags: ["emotion"],
+        conjugation: {
+          presente: ["gusto", "gustas", "gusta", "gustamos", "gustan"],
+          pasado: ["gusté", "gustaste", "gustó", "gustamos", "gustaron"],
+          futuro: ["gustaré", "gustarás", "gustará", "gustaremos", "gustarán"]
+        },
+        example: {
+          es: "Me gusta mucho bailar salsa.",
+          cn: "我非常喜欢跳莎莎舞。",
+          answer: "gusta"
+        }
+      },
+      {
+        id: 33,
+        infinitive: "Comprar",
+        meaning: "买",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["compro", "compras", "compra", "compramos", "compran"],
+          pasado: ["compré", "compraste", "compró", "compramos", "compraron"],
+          futuro: ["compraré", "comprarás", "comprará", "compraremos", "comprarán"]
+        },
+        example: {
+          es: "Compré frutas en el mercado.",
+          cn: "我在市场买了水果。",
+          answer: "Compré"
+        }
+      },
+      {
+        id: 34,
+        infinitive: "Entender",
+        meaning: "理解",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["entiendo", "entiendes", "entiende", "entendemos", "entienden"],
+          pasado: ["entendí", "entendiste", "entendió", "entendimos", "entendieron"],
+          futuro: ["entenderé", "entenderás", "entenderá", "entenderemos", "entenderán"]
+        },
+        example: {
+          es: "No entiendo esta palabra.",
+          cn: "我不理解这个词。",
+          answer: "entiendo"
+        }
+      },
+      {
+        id: 35,
+        infinitive: "Escribir",
+        meaning: "写",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["escribo", "escribes", "escribe", "escribimos", "escriben"],
+          pasado: ["escribí", "escribiste", "escribió", "escribimos", "escribieron"],
+          futuro: ["escribiré", "escribirás", "escribirá", "escribiremos", "escribirán"]
+        },
+        example: {
+          es: "Escribo en mi diario cada noche.",
+          cn: "我每晚都写日记。",
+          answer: "Escribo"
+        }
+      },
+      {
+        id: 36,
+        infinitive: "Leer",
+        meaning: "读",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["leo", "lees", "lee", "leemos", "leen"],
+          pasado: ["leí", "leíste", "leyó", "leímos", "leyeron"],
+          futuro: ["leeré", "leerás", "leerá", "leeremos", "leerán"]
+        },
+        example: {
+          es: "Leo novelas en español.",
+          cn: "我读西班牙语小说。",
+          answer: "Leo"
+        }
+      },
+      {
+        id: 37,
+        infinitive: "Beber",
+        meaning: "喝",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["bebo", "bebes", "bebe", "bebemos", "beben"],
+          pasado: ["bebí", "bebiste", "bebió", "bebimos", "bebieron"],
+          futuro: ["beberé", "beberás", "beberá", "beberemos", "beberán"]
+        },
+        example: {
+          es: "Bebo café todas las mañanas.",
+          cn: "我每天早上都喝咖啡。",
+          answer: "Bebo"
+        }
+      },
+      {
+        id: 38,
+        infinitive: "Dormir",
+        meaning: "睡觉",
+        tags: ["daily"],
+        conjugation: {
+          presente: ["duermo", "duermes", "duerme", "dormimos", "duermen"],
+          pasado: ["dormí", "dormiste", "durmió", "dormimos", "durmieron"],
+          futuro: ["dormiré", "dormirás", "dormirá", "dormiremos", "dormirán"]
+        },
+        example: {
+          es: "Dormí muy bien anoche.",
+          cn: "我昨晚睡得很好。",
+          answer: "Dormí"
+        }
+      },
+      {
+        id: 39,
+        infinitive: "Abrir",
+        meaning: "打开",
+        tags: ["action"],
+        conjugation: {
+          presente: ["abro", "abres", "abre", "abrimos", "abren"],
+          pasado: ["abrí", "abriste", "abrió", "abrimos", "abrieron"],
+          futuro: ["abriré", "abrirás", "abrirá", "abriremos", "abrirán"]
+        },
+        example: {
+          es: "Abro la ventana para respirar aire fresco.",
+          cn: "我打开窗户呼吸新鲜空气。",
+          answer: "Abro"
+        }
+      },
+      {
+        id: 40,
+        infinitive: "Cerrar",
+        meaning: "关闭",
+        tags: ["action"],
+        conjugation: {
+          presente: ["cierro", "cierras", "cierra", "cerramos", "cierran"],
+          pasado: ["cerré", "cerraste", "cerró", "cerramos", "cerraron"],
+          futuro: ["cerraré", "cerrarás", "cerrará", "cerraremos", "cerrarán"]
+        },
+        example: {
+          es: "Cierro la puerta al salir.",
+          cn: "我出门时关门。",
+          answer: "Cierro"
+        }
+      },
+      {
+        id: 41,
+        infinitive: "Pedir",
+        meaning: "请求/点餐",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["pido", "pides", "pide", "pedimos", "piden"],
+          pasado: ["pedí", "pediste", "pidió", "pedimos", "pidieron"],
+          futuro: ["pediré", "pedirás", "pedirá", "pediremos", "pedirán"]
+        },
+        example: {
+          es: "Pido un café con leche.",
+          cn: "我点一杯拿铁咖啡。",
+          answer: "Pido"
+        }
+      },
+      {
+        id: 42,
+        infinitive: "Esperar",
+        meaning: "等待/希望",
+        tags: ["emotion"],
+        conjugation: {
+          presente: ["espero", "esperas", "espera", "esperamos", "esperan"],
+          pasado: ["esperé", "esperaste", "esperó", "esperamos", "esperaron"],
+          futuro: ["esperaré", "esperarás", "esperará", "esperaremos", "esperarán"]
+        },
+        example: {
+          es: "Te espero en la cafetería.",
+          cn: "我在咖啡厅等你。",
+          answer: "espero"
+        }
+      },
+      {
+        id: 43,
+        infinitive: "Viajar",
+        meaning: "旅行",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["viajo", "viajas", "viaja", "viajamos", "viajan"],
+          pasado: ["viajé", "viajaste", "viajó", "viajamos", "viajaron"],
+          futuro: ["viajaré", "viajarás", "viajará", "viajaremos", "viajarán"]
+        },
+        example: {
+          es: "Viajaré a España el próximo año.",
+          cn: "我明年要去西班牙旅行。",
+          answer: "Viajaré"
+        }
+      },
+      {
+        id: 44,
+        infinitive: "Caminar",
+        meaning: "走路",
+        tags: ["movement"],
+        conjugation: {
+          presente: ["camino", "caminas", "camina", "caminamos", "caminan"],
+          pasado: ["caminé", "caminaste", "caminó", "caminamos", "caminaron"],
+          futuro: ["caminaré", "caminarás", "caminará", "caminaremos", "caminarán"]
+        },
+        example: {
+          es: "Camino al trabajo cada mañana.",
+          cn: "我每天早上走路去上班。",
+          answer: "Camino"
+        }
+      },
+      {
+        id: 45,
+        infinitive: "Bailar",
+        meaning: "跳舞",
+        tags: ["entertainment"],
+        conjugation: {
+          presente: ["bailo", "bailas", "baila", "bailamos", "bailan"],
+          pasado: ["bailé", "bailaste", "bailó", "bailamos", "bailaron"],
+          futuro: ["bailaré", "bailarás", "bailará", "bailaremos", "bailarán"]
+        },
+        example: {
+          es: "Bailamos toda la noche en la fiesta.",
+          cn: "我们在派对上跳了一整夜舞。",
+          answer: "Bailamos"
+        }
+      },
+      {
+        id: 46,
+        infinitive: "Cantar",
+        meaning: "唱歌",
+        tags: ["entertainment"],
+        conjugation: {
+          presente: ["canto", "cantas", "canta", "cantamos", "cantan"],
+          pasado: ["canté", "cantaste", "cantó", "cantamos", "cantaron"],
+          futuro: ["cantaré", "cantarás", "cantará", "cantaremos", "cantarán"]
+        },
+        example: {
+          es: "Canto en el coro de la iglesia.",
+          cn: "我在教堂合唱团唱歌。",
+          answer: "Canto"
+        }
+      },
+      {
+        id: 47,
+        infinitive: "Estudiar",
+        meaning: "学习",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["estudio", "estudias", "estudia", "estudiamos", "estudian"],
+          pasado: ["estudié", "estudiaste", "estudió", "estudiamos", "estudiaron"],
+          futuro: ["estudiaré", "estudiarás", "estudiará", "estudiaremos", "estudiarán"]
+        },
+        example: {
+          es: "Estudio español dos horas al día.",
+          cn: "我每天学习西班牙语两小时。",
+          answer: "Estudio"
+        }
+      },
+      {
+        id: 48,
+        infinitive: "Enseñar",
+        meaning: "教",
+        tags: ["knowledge"],
+        conjugation: {
+          presente: ["enseño", "enseñas", "enseña", "enseñamos", "enseñan"],
+          pasado: ["enseñé", "enseñaste", "enseñó", "enseñamos", "enseñaron"],
+          futuro: ["enseñaré", "enseñarás", "enseñará", "enseñaremos", "enseñarán"]
+        },
+        example: {
+          es: "Mi profesora enseña muy bien.",
+          cn: "我的老师教得很好。",
+          answer: "enseña"
+        }
+      },
+      {
+        id: 49,
+        infinitive: "Preguntar",
+        meaning: "问",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["pregunto", "preguntas", "pregunta", "preguntamos", "preguntan"],
+          pasado: ["pregunté", "preguntaste", "preguntó", "preguntamos", "preguntaron"],
+          futuro: ["preguntaré", "preguntarás", "preguntará", "preguntaremos", "preguntarán"]
+        },
+        example: {
+          es: "Pregunto cuando no entiendo algo.",
+          cn: "当我不理解时我会问。",
+          answer: "Pregunto"
+        }
+      },
+      {
+        id: 50,
+        infinitive: "Responder",
+        meaning: "回答",
+        tags: ["communication"],
+        conjugation: {
+          presente: ["respondo", "respondes", "responde", "respondemos", "responden"],
+          pasado: ["respondí", "respondiste", "respondió", "respondimos", "respondieron"],
+          futuro: ["responderé", "responderás", "responderá", "responderemos", "responderán"]
+        },
+        example: {
+          es: "Siempre respondo los correos rápido.",
+          cn: "我总是快速回复邮件。",
+          answer: "respondo"
+        }
+      }
+    ];
+
+    // ============================================================
+    // 核心应用逻辑
+    // ============================================================
+    const app = {
+      currentTab: 'verbos',
+      bookmarkedIds: new Set(),
+      searchQuery: '',
+      quizData: [],
+      currentQuestionIndex: 0,
+      score: 0,
+
+      init() {
+        this.loadBookmarks();
+        this.setupEventListeners();
+        this.renderVerbs();
+      },
+
+      loadBookmarks() {
+        const saved = localStorage.getItem('spanish_bookmarks');
+        if (saved) {
+          this.bookmarkedIds = new Set(JSON.parse(saved));
+        }
+      },
+
+      saveBookmarks() {
+        localStorage.setItem('spanish_bookmarks', JSON.stringify([...this.bookmarkedIds]));
+      },
+
+      setupEventListeners() {
+        // 底部导航
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const tab = e.currentTarget.dataset.tab;
+            this.switchTab(tab);
+          });
+        });
+
+        // 搜索
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          this.searchQuery = e.target.value.toLowerCase();
+          this.renderVerbs();
+        });
+      },
+
+      switchTab(tab) {
+        this.currentTab = tab;
+        
+        // 更新导航样式
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+
+        // 显示对应内容
+        document.querySelectorAll('.tab-content').forEach(content => {
+          content.classList.toggle('active', content.id === `tab-${tab}`);
+        });
+
+        // 渲染对应内容
+        if (tab === 'verbos') {
+          this.renderVerbs();
+        } else if (tab === 'marcados') {
+          this.renderBookmarked();
+        } else if (tab === 'reto') {
+          this.resetChallenge();
+        }
+      },
+
+      filterVerbs() {
+        if (!this.searchQuery) return verbsData;
+        return verbsData.filter(v => 
+          v.infinitive.toLowerCase().includes(this.searchQuery) ||
+          v.meaning.includes(this.searchQuery)
+        );
+      },
+
+      renderVerbs() {
+        const container = document.getElementById('verbsList');
+        const filtered = this.filterVerbs();
+        
+        container.innerHTML = filtered.map(verb => this.createVerbCard(verb)).join('');
+      },
+
+      renderBookmarked() {
+        const container = document.getElementById('bookmarkedList');
+        const bookmarked = verbsData.filter(v => this.bookmarkedIds.has(v.id));
+
+        if (bookmarked.length === 0) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📚</div>
+              <div class="empty-text">还没有收藏的动词<br>点击动词卡片右上角的⭐开始收藏吧</div>
+            </div>
+          `;
+        } else {
+          container.innerHTML = bookmarked.map(verb => this.createVerbCard(verb)).join('');
+        }
+      },
+
+      createVerbCard(verb) {
+        const isBookmarked = this.bookmarkedIds.has(verb.id);
+        const pronouns = ['Yo', 'Tú', 'Él/Ella/Usted', 'Nosotros/as', 'Ellos/Ellas/Ustedes'];
+
+        return `
+          <div class="verb-card" onclick="app.toggleExpand(${verb.id})">
+            <div class="verb-header">
+              <div>
+                <div class="verb-title">${verb.infinitive}</div>
+                <div class="verb-meaning">${verb.meaning}</div>
+              </div>
+              <div class="verb-actions">
+                <button class="icon-btn" onclick="event.stopPropagation(); app.speak('${verb.infinitive}')">
+                  🔊
+                </button>
+                <button class="icon-btn ${isBookmarked ? 'bookmarked' : ''}" 
+                        onclick="event.stopPropagation(); app.toggleBookmark(${verb.id})">
+                  ${isBookmarked ? '⭐' : '☆'}
+                </button>
+              </div>
+            </div>
+            
+            <div class="verb-expanded" id="expand-${verb.id}">
+              <div class="conjugation-title">变位表 (拉美标准)</div>
+              <table class="conjugation-table">
+                <thead>
+                  <tr>
+                    <th>人称</th>
+                    <th>Presente</th>
+                    <th>Pasado</th>
+                    <th>Futuro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${pronouns.map((p, i) => `
+                    <tr>
+                      <td class="pronoun">${p}</td>
+                      <td>${verb.conjugation.presente[i]}</td>
+                      <td>${verb.conjugation.pasado[i]}</td>
+                      <td>${verb.conjugation.futuro[i]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+
+              <div class="example-box">
+                <div class="example-es">
+                  ${verb.example.es}
+                  <button class="icon-btn" style="width: 32px; height: 32px; font-size: 16px;" 
+                          onclick="event.stopPropagation(); app.speak('${verb.example.es.replace(/'/g, "\\'")}')">
+                    🔊
+                  </button>
+                </div>
+                <div class="example-cn">${verb.example.cn}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      toggleExpand(id) {
+        const el = document.getElementById(`expand-${id}`);
+        el.classList.toggle('active');
+      },
+
+      toggleBookmark(id) {
+        if (this.bookmarkedIds.has(id)) {
+          this.bookmarkedIds.delete(id);
+        } else {
+          this.bookmarkedIds.add(id);
+        }
+        this.saveBookmarks();
+        
+        if (this.currentTab === 'verbos') {
+          this.renderVerbs();
+        } else {
+          this.renderBookmarked();
+        }
+      },
+
+      speak(text) {
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'es-MX';
+          utterance.rate = 0.9;
+          window.speechSynthesis.speak(utterance);
+        }
+      },
+
+      // ============================================================
+      // 挑战模式
+      // ============================================================
+      startChallenge() {
+        this.score = 0;
+        this.currentQuestionIndex = 0;
+        this.generateQuestions();
+        
+        document.getElementById('challengeStart').style.display = 'none';
+        document.getElementById('quizContainer').classList.add('active');
+        document.getElementById('resultCard').classList.remove('active');
+        
+        this.renderQuestion();
+      },
+
+      generateQuestions() {
+        const questions = [];
+        const used = new Set();
+
+        while (questions.length < 10) {
+          const verb = verbsData[Math.floor(Math.random() * verbsData.length)];
+          if (used.has(verb.id)) continue;
+          used.add(verb.id);
+
+          const type = Math.random() < 0.6 ? 'fill' : 'meaning';
+          
+          if (type === 'fill') {
+            questions.push(this.createFillQuestion(verb));
+          } else {
+            questions.push(this.createMeaningQuestion(verb));
+          }
+        }
+
+        this.quizData = questions;
+      },
+
+      createFillQuestion(verb) {
+        const sentence = verb.example.es;
+        const answer = verb.example.answer;
+        const blank = sentence.replace(answer, '______');
+
+        // 生成干扰项
+        const distractors = [];
+        const allConjugations = [
+          ...verb.conjugation.presente,
+          ...verb.conjugation.pasado,
+          ...verb.conjugation.futuro
+        ].filter(c => c !== answer);
+
+        while (distractors.length < 3) {
+          const random = allConjugations[Math.floor(Math.random() * allConjugations.length)];
+          if (!distractors.includes(random)) {
+            distractors.push(random);
+          }
+        }
+
+        const options = [answer, ...distractors].sort(() => Math.random() - 0.5);
+
+        return {
+          type: 'fill',
+          question: blank,
+          options,
+          answer,
+          verb: verb.infinitive
+        };
+      },
+
+      createMeaningQuestion(verb) {
+        const direction = Math.random() < 0.5 ? 'es2cn' : 'cn2es';
+        
+        const distractors = [];
+        while (distractors.length < 3) {
+          const random = verbsData[Math.floor(Math.random() * verbsData.length)];
+          if (random.id !== verb.id && !distractors.find(d => d.id === random.id)) {
+            distractors.push(random);
+          }
+        }
+
+        if (direction === 'es2cn') {
+          return {
+            type: 'meaning',
+            question: `"${verb.infinitive}" 的意思是？`,
+            options: [verb.meaning, ...distractors.map(d => d.meaning)].sort(() => Math.random() - 0.5),
+            answer: verb.meaning
+          };
+        } else {
+          return {
+            type: 'meaning',
+            question: `"${verb.meaning}" 的西班牙语是？`,
+            options: [verb.infinitive, ...distractors.map(d => d.infinitive)].sort(() => Math.random() - 0.5),
+            answer: verb.infinitive
+          };
+        }
+      },
+
+      renderQuestion() {
+        const q = this.quizData[this.currentQuestionIndex];
+        document.getElementById('currentQ').textContent = this.currentQuestionIndex + 1;
+        document.getElementById('currentScore').textContent = this.score;
+
+        const card = document.getElementById('questionCard');
+        card.innerHTML = `
+          <div class="question-text">${q.question}</div>
+          <div class="options">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn" onclick="app.selectAnswer('${opt.replace(/'/g, "\\'")}', ${i})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      selectAnswer(selected, index) {
+        const q = this.quizData[this.currentQuestionIndex];
+        const buttons = document.querySelectorAll('.option-btn');
+        
+        buttons.forEach(btn => btn.disabled = true);
+
+        if (selected === q.answer) {
+          buttons[index].classList.add('correct');
+          this.score++;
+        } else {
+          buttons[index].classList.add('wrong');
+          buttons.forEach((btn, i) => {
+            if (q.options[i] === q.answer) {
+              btn.classList.add('correct');
+            }
+          });
+        }
+
+        document.getElementById('currentScore').textContent = this.score;
+
+        setTimeout(() => {
+          this.currentQuestionIndex++;
+          if (this.currentQuestionIndex < 10) {
+            this.renderQuestion();
+          } else {
+            this.showResult();
+          }
+        }, 1500);
+      },
+
+      showResult() {
+        document.getElementById('quizContainer').classList.remove('active');
+        document.getElementById('resultCard').classList.add('active');
+
+        const stars = this.score >= 9 ? '⭐⭐⭐⭐⭐' :
+                      this.score >= 7 ? '⭐⭐⭐⭐' :
+                      this.score >= 5 ? '⭐⭐⭐' :
+                      this.score >= 3 ? '⭐⭐' : '⭐';
+
+        const message = this.score >= 9 ? '¡Excelente! 你真是西语天才！' :
+                        this.score >= 7 ? '¡Muy bien! 继续加油！' :
+                        this.score >= 5 ? '¡Bien! 还需要多练习哦' :
+                        this.score >= 3 ? 'No está mal, 继续努力！' : '加油！多复习几遍吧';
+
+        document.getElementById('resultStars').textContent = stars;
+        document.getElementById('finalScore').textContent = this.score;
+        document.getElementById('resultMessage').textContent = message;
+      },
+
+      restartChallenge() {
+        this.startChallenge();
+      },
+
+      resetChallenge() {
+        document.getElementById('challengeStart').style.display = 'block';
+        document.getElementById('quizContainer').classList.remove('active');
+        document.getElementById('resultCard').classList.remove('active');
+      }
+    };
+
+    // ============================================================
+    // 启动应用
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      app.init();
+    });
+  </script>
+</body>
+</html>
